@@ -1,0 +1,13 @@
+mkdir myfolder
+echo Hello GitLab > readme.txt
+## Linux (Terminal / Bash)
+mkdir myfolder
+mkdir -p projects/gitlab/demo
+touch file.txt
+echo "Hello from Linux" > myfile.txt
+nano notes.txt
+cat file.txt
+rm -rf myfolder
+mv oldname.txt newname.txt
+tar -cvf archive.tar foldername
+gzip file.txt

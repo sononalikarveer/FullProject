@@ -1,0 +1,237 @@
+1. Demonstrate branching in Git
+===============================
+# Initialize Git repo
+git init
+git add .
+git commit -m "Initial commit"
+
+# Create and switch to new branch
+git branch feature-branch
+git checkout feature-branch
+
+# Make some changes, then commit
+git add .
+git commit -m "Feature added"
+
+# Push branch to GitHub
+git remote add origin https://github.com/username/repo.git
+git push -u origin feature-branch
+
+# Merge to main branch
+git checkout main
+git merge feature-branch
+git push origin main
+
+2. Demonstrate Git hard and soft resets
+=======================================
+# Create and commit a few changes
+echo "change1" > file.txt
+git add file.txt
+git commit -m "Commit 1"
+echo "change2" >> file.txt
+git commit -am "Commit 2"
+
+# Soft reset (keeps changes in working directory)
+git reset --soft HEAD~1
+
+# Hard reset (discards changes completely)
+git reset --hard HEAD~1
+
+# Push result to GitHub
+git push origin main --force
+
+3. GitHub and GitLab Integration
+================================
+# Clone GitHub repo
+git clone https://github.com/username/repo.git
+cd repo
+
+# Make changes and commit
+echo "update" >> file.txt
+git commit -am "Updated from local"
+
+# Create new GitLab repo and push
+git remote set-url origin https://gitlab.com/username/newrepo.git
+git push -u origin main
+
+4. GitLab and Bitbucket Integration
+===================================
+# Clone GitLab repo
+git clone https://gitlab.com/username/repo.git
+cd repo
+
+# Modify code and commit
+echo "modified" >> index.html
+git commit -am "Modified code"
+
+# Push to Bitbucket
+git remote set-url origin https://bitbucket.org/username/newrepo.git
+git push -u origin main
+
+5. Merge Conflict Resolution
+============================
+# Create branches and make conflicting edits
+git checkout -b branchA
+echo "Line from A" > conflict.txt
+git commit -am "Branch A change"
+
+git checkout main
+git checkout -b branchB
+echo "Line from B" > conflict.txt
+git commit -am "Branch B change"
+
+# Merge branchA into branchB to create conflict
+git merge branchA
+
+# Resolve conflict manually, then commit
+nano conflict.txt
+git add conflict.txt
+git commit -m "Resolved merge conflict"
+git push origin main
+
+6. Jenkins Pipeline for Website Updates
+=======================================
+# Create Jenkinsfile
+cat <<EOF > Jenkinsfile
+pipeline {
+    agent any
+    stages {
+        stage('Build') { steps { sh 'npm install' } }
+        stage('Test') { steps { sh 'npm test' } }
+        stage('Deploy') { steps { sh './deploy.sh' } }
+    }
+}
+EOF
+
+# Add Jenkins job using Jenkins dashboard or CLI
+jenkins-cli create-job website-update < Jenkinsfile
+
+
+
+🔐 5. Connect Jenkins to GitHub (with Credentials)
+
+Generate a GitHub Personal Access Token:
+
+Go to GitHub → Settings → Developer Settings → Personal Access Tokens → Tokens (Classic)
+
+Click Generate new token, select:
+
+repo
+
+admin:repo_hook
+
+Copy the token.
+
+In Jenkins:
+
+Go to Manage Jenkins → Credentials → System → Global Credentials → Add Credentials
+
+Choose Kind: Secret Text
+
+Paste your GitHub token → give it an ID, e.g. github-token
+
+🧱 6. Create a New Jenkins Pipeline Job
+
+In Jenkins dashboard, click New Item
+
+Enter a name, e.g. GitHub-Pipeline-Demo
+
+Select Pipeline → click OK
+
+Scroll down to Pipeline section
+
+Select Pipeline script from SCM
+
+Choose Git
+
+In the Repository URL, enter:
+
+https://github.com/<your-username>/jenkins-demo.git
+
+
+Select Credentials → github-token
+
+Choose branch: main
+
+Jenkins will automatically look for the Jenkinsfile in your repo.
+
+Click Save
+
+▶️ 7. Run the Pipeline
+
+Click Build Now
+
+Jenkins will:
+
+Clone your GitHub repository
+
+Run the stages defined in the Jenkinsfile
+
+Show logs for each stage (Clone → Build → Deploy)
+
+🧰 8. Verify Pipeline Logs
+
+Check build output in:
+
+http://localhost:8080/job/GitHub-Pipeline-Demo/lastBuild/console this step i want
+
+
+
+
+
+
+
+7. Containerized Jenkins Pipeline
+=================================
+# Dockerfile for Jenkins
+cat <<EOF > Dockerfile
+FROM jenkins/jenkins:lts
+USER root
+RUN apt-get update && apt-get install -y docker.io
+USER jenkins
+EOF
+
+# Build and run Jenkins container
+docker build -t myjenkins .
+docker run -d -p 8080:8080 -p 50000:50000 -v /var/run/docker.sock:/var/run/docker.sock myjenkins
+
+8. Build and Publish Custom Docker Image
+========================================
+# Create custom Dockerfile
+cat <<EOF > Dockerfile
+FROM httpd:2.4
+COPY ./website/ /usr/local/apache2/htdocs/
+EOF
+
+# Build, test, and push
+docker build -t username/custom-httpd .
+docker run -d -p 8080:80 username/custom-httpd
+docker login
+docker push username/custom-httpd
+
+9. Maven Calculator Application
+===============================
+# Create Maven project
+mvn archetype:generate -DgroupId=com.example -DartifactId=CalculatorApp -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+cd CalculatorApp
+
+# Add Java and JUnit test, then package
+mvn clean package
+
+# Run the app
+java -cp target/CalculatorApp-1.0-SNAPSHOT.jar com.example.App
+
+10. Minikube Container Orchestration
+====================================
+# Start Minikube
+minikube start
+
+# Deploy Docker container
+kubectl create deployment myapp --image=username/custom-httpd
+
+# Expose the app
+kubectl expose deployment myapp --type=NodePort --port=80
+
+# Get service URL
+minikube service myapp --url
+

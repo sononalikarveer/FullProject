@@ -1,0 +1,12 @@
+## Windows (Command Prompt and PowerShell)
+### Command Prompt (cmd)
+mkdir myfolder
+type nul > myfile.txt
+echo Hello GitLab > readme.txt
+### PowerShell
+New-Item -Path "C:\Users\<YourName>\Documents\Project" -ItemType Directory
+New-Item -Path "C:\Users\<YourName>\Documents\Project\readme.txt" -ItemType File
+"Hello from PowerShell!" | Out-File "C:\Users\<YourName>\Documents\Project\info.txt"
+mkdir myfolder
+mkdir -p projects/gitlab/demo
+echo "Hello from Linux" > myfile.txt
